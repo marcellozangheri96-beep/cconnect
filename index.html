@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C-Connect | Global Business Solutions - China Import Export Consulting</title>
+    <meta name="description" content="C-Connect simplifies international trade between China and the world. Cross-border logistics, trade consulting, and integrated solutions via the New Silk Road.">
+    <meta name="keywords" content="China trade, import export, Silk Road, logistics, Xinjiang, cross-border trade, international shipping">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="C-Connect | Global Business Solutions">
+    <meta property="og:description" content="Your bridge to global markets. Simplifying international trade between China and the world.">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        .gradient-text {
+            background: linear-gradient(135deg, #0066CC, #FF6B35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B35, #FF8F66);
+        }
+        .btn-primary:hover {
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+            transform: translateY(-2px);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+    </style>
+</head>
+<body class="antialiased" style="background: #F8FAFC; color: #1A1A2E;">
+    <div id="app"></div>
+
+    <!-- React -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const translations = {
+            en: {
+                nav: { home: 'Home', about: 'About', services: 'Services', contact: 'Contact', cta: 'Get Started' },
+                hero: {
+                    badge: 'Your Bridge to Global Markets',
+                    title: 'Connect Your Business to',
+                    highlight: 'Unlimited Opportunities',
+                    subtitle: 'We simplify international trade between China and the world. From sourcing to delivery, we handle the complexity so you can focus on growth.',
+                    cta1: 'Start Your Journey',
+                    cta2: 'Learn More',
+                    stats: [
+                        { value: '50%', label: 'Faster Than Sea Freight' },
+                        { value: '15-20', label: 'Days to Europe' },
+                        { value: '40+', label: 'Countries Connected' }
+                    ]
+                },
+                benefits: {
+                    tag: 'Why Choose Us',
+                    title: 'The C-Connect Advantage',
+                    subtitle: 'We turn complex international trade into simple, profitable partnerships',
+                    items: [
+                        { icon: '⚡', title: 'Speed to Market', desc: 'Cut your delivery times in half with our optimized Silk Road routes. While competitors wait for sea freight, your products are already on shelves.' },
+                        { icon: '💰', title: 'Cost Efficiency', desc: 'Save up to 30% on logistics costs through our strategic partnerships and consolidated shipments. Better margins, better business.' },
+                        { icon: '🛡️', title: 'Risk Mitigation', desc: 'Full compliance management, quality inspections, and insurance coverage. We protect your investment at every step.' },
+                        { icon: '🌍', title: 'Local Expertise', desc: 'Native teams in China and destination markets who understand local regulations, culture, and business practices.' },
+                        { icon: '📊', title: 'Full Transparency', desc: "Real-time tracking, clear pricing, and regular updates. You always know where your goods are and what you're paying." },
+                        { icon: '🤝', title: 'End-to-End Support', desc: 'One partner for everything: sourcing, quality control, logistics, customs, and delivery. No coordination headaches.' }
+                    ]
+                },
+                routes: {
+                    tag: 'Strategic Routes',
+                    title: 'The Xinjiang Gateway',
+                    subtitle: "Positioned at the heart of the New Silk Road, we connect China's manufacturing power to global markets through the fastest overland routes.",
+                    cards: [
+                        { region: 'Central Asia', countries: 'Kazakhstan, Uzbekistan, Kyrgyzstan', time: '7-12 days', benefit: "Direct land routes via Khorgos - the world's largest dry port", featured: false },
+                        { region: 'Europe', countries: 'Germany, Poland, France, Italy', time: '15-20 days', benefit: 'China-Europe Railway Express - 50% faster than sea freight', featured: true },
+                        { region: 'Middle East', countries: 'UAE, Saudi Arabia, Iran', time: '17-22 days', benefit: 'Combined rail-road routes through strategic Iranian corridors', featured: false },
+                        { region: 'Africa', countries: 'Kenya, Egypt, South Africa', time: '20-28 days', benefit: 'Multimodal solutions connecting to emerging markets', featured: false }
+                    ]
+                },
+                services: {
+                    tag: 'Our Services',
+                    title: 'Complete Trade Solutions',
+                    subtitle: 'Whether you need logistics, trading support, or both - we have you covered',
+                    tabs: [
+                        { id: 'logistics', icon: '🚚', label: 'Logistics' },
+                        { id: 'trade', icon: '💼', label: 'Trade' },
+                        { id: 'integrated', icon: '⚡', label: 'Full Service' }
+                    ],
+                    logistics: {
+                        title: 'Cross-Border Logistics',
+                        desc: 'We move your goods from origin to destination with speed, reliability, and full visibility.',
+                        features: ['Multi-modal transport (rail, road, air, sea)', 'Customs clearance & documentation', 'Bonded warehouse solutions', 'Real-time shipment tracking', 'Cold chain for perishables', 'Dangerous goods handling'],
+                        benefit: 'Focus on your business while we handle the movement'
+                    },
+                    trade: {
+                        title: 'Cross-Border Trade',
+                        desc: 'We help you buy and sell across borders with expert sourcing, negotiation, and market access.',
+                        features: ['Supplier sourcing & verification', 'Price negotiation', 'Quality control & inspection', 'Payment handling & LC support', 'Market entry consulting', 'Regulatory compliance'],
+                        benefit: 'Access new markets without the learning curve'
+                    },
+                    integrated: {
+                        title: 'Integrated Solutions',
+                        desc: 'Trade and logistics combined as one seamless service. Single point of contact, coordinated execution.',
+                        features: ['One partner for everything', 'Streamlined communication', 'Coordinated timelines', 'Consolidated payments', 'Full risk management', 'Dedicated account manager'],
+                        benefit: 'The simplest path from idea to delivery'
+                    }
+                },
+                industries: {
+                    tag: 'Industries',
+                    title: 'Sector Expertise',
+                    items: [
+                        { icon: '🍎', name: 'Agriculture', desc: 'Fresh produce, dried fruits, nuts with full cold chain' },
+                        { icon: '👕', name: 'Textiles', desc: 'Cotton, apparel, and fashion goods' },
+                        { icon: '📱', name: 'Electronics', desc: 'Consumer electronics and components' },
+                        { icon: '💎', name: 'Luxury Goods', desc: 'High-value items with secure handling' },
+                        { icon: '🏗️', name: 'Building Materials', desc: 'Construction supplies and equipment' },
+                        { icon: '⚙️', name: 'Machinery', desc: 'Industrial and agricultural equipment' }
+                    ]
+                },
+                contact: {
+                    tag: 'Get Started',
+                    title: "Let's Build Your Bridge",
+                    subtitle: "Ready to expand into new markets? Tell us about your needs and we'll show you the way.",
+                    form: {
+                        name: 'Your Name',
+                        email: 'Email Address',
+                        company: 'Company',
+                        service: 'Service Interest',
+                        serviceOptions: ['Select a service...', 'Logistics Only', 'Trade Only', 'Integrated Solution', 'Consulting'],
+                        message: 'Tell us about your project',
+                        submit: 'Send Inquiry'
+                    },
+                    info: {
+                        email: 'info@c-connect.trade',
+                        location: 'Xinjiang, China — Global Reach',
+                        response: 'Response within 24 hours',
+                        languages: 'We speak: English, 中文, Italiano, Русский'
+                    }
+                },
+                footer: {
+                    tagline: 'Connecting China to the World',
+                    copyright: '© 2025 C-Connect. All rights reserved.'
+                }
+            },
+            zh: {
+                nav: { home: '首页', about: '关于我们', services: '服务', contact: '联系我们', cta: '立即开始' },
+                hero: {
+                    badge: '通往全球市场的桥梁',
+                    title: '连接您的业务至',
+                    highlight: '无限商机',
+                    subtitle: '我们简化中国与世界之间的国际贸易。从采购到交付，我们处理复杂事务，让您专注于业务增长。',
+                    cta1: '开始旅程',
+                    cta2: '了解更多',
+                    stats: [
+                        { value: '50%', label: '比海运更快' },
+                        { value: '15-20', label: '天到达欧洲' },
+                        { value: '40+', label: '连接国家' }
+                    ]
+                },
+                benefits: {
+                    tag: '为什么选择我们',
+                    title: 'C-Connect 优势',
+                    subtitle: '我们将复杂的国际贸易转变为简单、盈利的合作伙伴关系',
+                    items: [
+                        { icon: '⚡', title: '快速上市', desc: '通过我们优化的丝绸之路路线，将交付时间缩短一半。当竞争对手等待海运时，您的产品已经上架。' },
+                        { icon: '💰', title: '成本效益', desc: '通过我们的战略合作和拼箱运输，节省高达30%的物流成本。更好的利润，更好的业务。' },
+                        { icon: '🛡️', title: '风险控制', desc: '全面的合规管理、质量检验和保险覆盖。我们在每一步都保护您的投资。' },
+                        { icon: '🌍', title: '本地专业', desc: '在中国和目的地市场拥有了解当地法规、文化和商业惯例的本土团队。' },
+                        { icon: '📊', title: '完全透明', desc: '实时追踪、清晰定价和定期更新。您始终知道货物在哪里以及您支付的费用。' },
+                        { icon: '🤝', title: '全程支持', desc: '一个合作伙伴处理一切：采购、质量控制、物流、清关和交付。无需协调烦恼。' }
+                    ]
+                },
+                routes: {
+                    tag: '战略路线',
+                    title: '新疆门户',
+                    subtitle: '位于新丝绸之路的中心，我们通过最快的陆路路线将中国的制造实力连接到全球市场。',
+                    cards: [
+                        { region: '中亚', countries: '哈萨克斯坦、乌兹别克斯坦、吉尔吉斯斯坦', time: '7-12天', benefit: '经霍尔果斯直达陆路——世界最大陆港', featured: false },
+                        { region: '欧洲', countries: '德国、波兰、法国、意大利', time: '15-20天', benefit: '中欧班列——比海运快50%', featured: true },
+                        { region: '中东', countries: '阿联酋、沙特阿拉伯、伊朗', time: '17-22天', benefit: '通过战略性伊朗走廊的铁路公路联运', featured: false },
+                        { region: '非洲', countries: '肯尼亚、埃及、南非', time: '20-28天', benefit: '连接新兴市场的多式联运解决方案', featured: false }
+                    ]
+                },
+                services: {
+                    tag: '我们的服务',
+                    title: '完整贸易解决方案',
+                    subtitle: '无论您需要物流、贸易支持还是两者兼备——我们都能满足',
+                    tabs: [
+                        { id: 'logistics', icon: '🚚', label: '物流' },
+                        { id: 'trade', icon: '💼', label: '贸易' },
+                        { id: 'integrated', icon: '⚡', label: '全方位服务' }
+                    ],
+                    logistics: {
+                        title: '跨境物流',
+                        desc: '我们以速度、可靠性和全程可视性将您的货物从起点运送到目的地。',
+                        features: ['多式联运（铁路、公路、航空、海运）', '清关和文件处理', '保税仓储解决方案', '实时货物追踪', '易腐货物冷链', '危险品处理'],
+                        benefit: '专注您的业务，物流交给我们'
+                    },
+                    trade: {
+                        title: '跨境贸易',
+                        desc: '我们通过专业的采购、谈判和市场准入帮助您跨境买卖。',
+                        features: ['供应商寻源与验证', '价格谈判', '质量控制与检验', '支付处理与信用证支持', '市场进入咨询', '法规合规'],
+                        benefit: '无需学习曲线即可进入新市场'
+                    },
+                    integrated: {
+                        title: '综合解决方案',
+                        desc: '贸易和物流合二为一的无缝服务。单一联系点，协调执行。',
+                        features: ['一个合作伙伴处理一切', '简化沟通', '协调时间表', '统一支付', '全面风险管理', '专属客户经理'],
+                        benefit: '从想法到交付的最简单路径'
+                    }
+                },
+                industries: {
+                    tag: '行业',
+                    title: '行业专业知识',
+                    items: [
+                        { icon: '🍎', name: '农业', desc: '新鲜农产品、干果、坚果，全程冷链' },
+                        { icon: '👕', name: '纺织', desc: '棉花、服装和时尚商品' },
+                        { icon: '📱', name: '电子产品', desc: '消费电子和零部件' },
+                        { icon: '💎', name: '奢侈品', desc: '高价值物品，安全处理' },
+                        { icon: '🏗️', name: '建筑材料', desc: '建筑用品和设备' },
+                        { icon: '⚙️', name: '机械', desc: '工业和农业设备' }
+                    ]
+                },
+                contact: {
+                    tag: '开始合作',
+                    title: '让我们搭建您的桥梁',
+                    subtitle: '准备好拓展新市场了吗？告诉我们您的需求，我们将为您指引方向。',
+                    form: {
+                        name: '您的姓名',
+                        email: '电子邮箱',
+                        company: '公司名称',
+                        service: '服务类型',
+                        serviceOptions: ['选择服务...', '仅物流', '仅贸易', '综合解决方案', '咨询'],
+                        message: '告诉我们您的项目',
+                        submit: '发送询价'
+                    },
+                    info: {
+                        email: 'info@c-connect.trade',
+                        location: '中国新疆 — 全球覆盖',
+                        response: '24小时内回复',
+                        languages: '我们使用：English, 中文, Italiano, Русский'
+                    }
+                },
+                footer: {
+                    tagline: '连接中国与世界',
+                    copyright: '© 2025 C-Connect. 版权所有。'
+                }
+            },
+            it: {
+                nav: { home: 'Home', about: 'Chi Siamo', services: 'Servizi', contact: 'Contatti', cta: 'Inizia Ora' },
+                hero: {
+                    badge: 'Il Tuo Ponte verso i Mercati Globali',
+                    title: 'Collega la Tua Azienda a',
+                    highlight: 'Opportunità Illimitate',
+                    subtitle: "Semplifichiamo il commercio internazionale tra la Cina e il mondo. Dall'approvvigionamento alla consegna, gestiamo la complessità per permetterti di concentrarti sulla crescita.",
+                    cta1: 'Inizia il Viaggio',
+                    cta2: 'Scopri di Più',
+                    stats: [
+                        { value: '50%', label: 'Più Veloce del Mare' },
+                        { value: '15-20', label: "Giorni per l'Europa" },
+                        { value: '40+', label: 'Paesi Connessi' }
+                    ]
+                },
+                benefits: {
+                    tag: 'Perché Sceglierci',
+                    title: 'Il Vantaggio C-Connect',
+                    subtitle: 'Trasformiamo il commercio internazionale complesso in partnership semplici e redditizie',
+                    items: [
+                        { icon: '⚡', title: 'Rapidità sul Mercato', desc: 'Dimezza i tempi di consegna con le nostre rotte ottimizzate della Via della Seta. Mentre i concorrenti aspettano il trasporto marittimo, i tuoi prodotti sono già sugli scaffali.' },
+                        { icon: '💰', title: 'Efficienza dei Costi', desc: 'Risparmia fino al 30% sui costi logistici grazie alle nostre partnership strategiche e spedizioni consolidate. Margini migliori, affari migliori.' },
+                        { icon: '🛡️', title: 'Mitigazione del Rischio', desc: 'Gestione completa della conformità, ispezioni di qualità e copertura assicurativa. Proteggiamo il tuo investimento ad ogni passo.' },
+                        { icon: '🌍', title: 'Competenza Locale', desc: 'Team locali in Cina e nei mercati di destinazione che comprendono le normative locali, la cultura e le pratiche commerciali.' },
+                        { icon: '📊', title: 'Piena Trasparenza', desc: 'Tracciamento in tempo reale, prezzi chiari e aggiornamenti regolari. Sai sempre dove sono le tue merci e quanto stai pagando.' },
+                        { icon: '🤝', title: 'Supporto Completo', desc: "Un partner per tutto: approvvigionamento, controllo qualità, logistica, dogana e consegna. Nessun mal di testa per il coordinamento." }
+                    ]
+                },
+                routes: {
+                    tag: 'Rotte Strategiche',
+                    title: 'Il Gateway dello Xinjiang',
+                    subtitle: 'Posizionati nel cuore della Nuova Via della Seta, colleghiamo la potenza manifatturiera della Cina ai mercati globali attraverso le rotte terrestri più veloci.',
+                    cards: [
+                        { region: 'Asia Centrale', countries: 'Kazakistan, Uzbekistan, Kirghizistan', time: '7-12 giorni', benefit: 'Rotte terrestri dirette via Khorgos - il più grande porto secco del mondo', featured: false },
+                        { region: 'Europa', countries: 'Germania, Polonia, Francia, Italia', time: '15-20 giorni', benefit: 'China-Europe Railway Express - 50% più veloce del trasporto marittimo', featured: true },
+                        { region: 'Medio Oriente', countries: 'EAU, Arabia Saudita, Iran', time: '17-22 giorni', benefit: 'Rotte combinate ferrovia-strada attraverso corridoi strategici iraniani', featured: false },
+                        { region: 'Africa', countries: 'Kenya, Egitto, Sudafrica', time: '20-28 giorni', benefit: 'Soluzioni multimodali che collegano i mercati emergenti', featured: false }
+                    ]
+                },
+                services: {
+                    tag: 'I Nostri Servizi',
+                    title: 'Soluzioni Commerciali Complete',
+                    subtitle: 'Che tu abbia bisogno di logistica, supporto commerciale o entrambi - ci pensiamo noi',
+                    tabs: [
+                        { id: 'logistics', icon: '🚚', label: 'Logistica' },
+                        { id: 'trade', icon: '💼', label: 'Commercio' },
+                        { id: 'integrated', icon: '⚡', label: 'Servizio Completo' }
+                    ],
+                    logistics: {
+                        title: 'Logistica Transfrontaliera',
+                        desc: "Trasportiamo le tue merci dall'origine alla destinazione con velocità, affidabilità e piena visibilità.",
+                        features: ['Trasporto multimodale (ferrovia, strada, aereo, mare)', 'Sdoganamento e documentazione', 'Soluzioni di magazzino doganale', 'Tracciamento spedizioni in tempo reale', 'Catena del freddo per deperibili', 'Gestione merci pericolose'],
+                        benefit: 'Concentrati sul tuo business mentre noi gestiamo la movimentazione'
+                    },
+                    trade: {
+                        title: 'Commercio Transfrontaliero',
+                        desc: 'Ti aiutiamo a comprare e vendere oltre confine con approvvigionamento esperto, negoziazione e accesso al mercato.',
+                        features: ['Ricerca e verifica fornitori', 'Negoziazione prezzi', 'Controllo qualità e ispezione', 'Gestione pagamenti e supporto LC', "Consulenza per l'ingresso nel mercato", 'Conformità normativa'],
+                        benefit: 'Accedi a nuovi mercati senza la curva di apprendimento'
+                    },
+                    integrated: {
+                        title: 'Soluzioni Integrate',
+                        desc: 'Commercio e logistica combinati in un unico servizio senza interruzioni. Punto di contatto unico, esecuzione coordinata.',
+                        features: ['Un partner per tutto', 'Comunicazione semplificata', 'Tempistiche coordinate', 'Pagamenti consolidati', 'Gestione completa del rischio', 'Account manager dedicato'],
+                        benefit: "Il percorso più semplice dall'idea alla consegna"
+                    }
+                },
+                industries: {
+                    tag: 'Settori',
+                    title: 'Competenza Settoriale',
+                    items: [
+                        { icon: '🍎', name: 'Agricoltura', desc: 'Prodotti freschi, frutta secca, noci con catena del freddo completa' },
+                        { icon: '👕', name: 'Tessile', desc: 'Cotone, abbigliamento e prodotti moda' },
+                        { icon: '📱', name: 'Elettronica', desc: 'Elettronica di consumo e componenti' },
+                        { icon: '💎', name: 'Beni di Lusso', desc: 'Articoli di alto valore con gestione sicura' },
+                        { icon: '🏗️', name: 'Materiali Edili', desc: "Forniture e attrezzature per l'edilizia" },
+                        { icon: '⚙️', name: 'Macchinari', desc: 'Attrezzature industriali e agricole' }
+                    ]
+                },
+                contact: {
+                    tag: 'Inizia',
+                    title: 'Costruiamo il Tuo Ponte',
+                    subtitle: 'Pronto ad espanderti in nuovi mercati? Raccontaci le tue esigenze e ti mostreremo la via.',
+                    form: {
+                        name: 'Il Tuo Nome',
+                        email: 'Indirizzo Email',
+                        company: 'Azienda',
+                        service: 'Servizio di Interesse',
+                        serviceOptions: ['Seleziona un servizio...', 'Solo Logistica', 'Solo Commercio', 'Soluzione Integrata', 'Consulenza'],
+                        message: 'Raccontaci del tuo progetto',
+                        submit: 'Invia Richiesta'
+                    },
+                    info: {
+                        email: 'info@c-connect.trade',
+                        location: 'Xinjiang, Cina — Portata Globale',
+                        response: 'Risposta entro 24 ore',
+                        languages: 'Parliamo: English, 中文, Italiano, Русский'
+                    }
+                },
+                footer: {
+                    tagline: 'Collegando la Cina al Mondo',
+                    copyright: '© 2025 C-Connect. Tutti i diritti riservati.'
+                }
+            },
+            ru: {
+                nav: { home: 'Главная', about: 'О нас', services: 'Услуги', contact: 'Контакты', cta: 'Начать' },
+                hero: {
+                    badge: 'Ваш мост к мировым рынкам',
+                    title: 'Соедините свой бизнес с',
+                    highlight: 'безграничными возможностями',
+                    subtitle: 'Мы упрощаем международную торговлю между Китаем и миром. От закупки до доставки — мы берём на себя сложности, чтобы вы могли сосредоточиться на росте.',
+                    cta1: 'Начать путь',
+                    cta2: 'Узнать больше',
+                    stats: [
+                        { value: '50%', label: 'Быстрее морского фрахта' },
+                        { value: '15-20', label: 'Дней до Европы' },
+                        { value: '40+', label: 'Стран подключено' }
+                    ]
+                },
+                benefits: {
+                    tag: 'Почему мы',
+                    title: 'Преимущества C-Connect',
+                    subtitle: 'Мы превращаем сложную международную торговлю в простые и прибыльные партнёрства',
+                    items: [
+                        { icon: '⚡', title: 'Скорость выхода на рынок', desc: 'Сократите время доставки вдвое благодаря нашим оптимизированным маршрутам Шёлкового пути. Пока конкуренты ждут морской фрахт, ваши товары уже на полках.' },
+                        { icon: '💰', title: 'Экономия затрат', desc: 'Экономьте до 30% на логистике благодаря нашим стратегическим партнёрствам и консолидированным отправкам. Лучшая маржа — лучший бизнес.' },
+                        { icon: '🛡️', title: 'Снижение рисков', desc: 'Полное управление соответствием, инспекции качества и страховое покрытие. Мы защищаем ваши инвестиции на каждом этапе.' },
+                        { icon: '🌍', title: 'Местная экспертиза', desc: 'Местные команды в Китае и на целевых рынках, которые понимают местные правила, культуру и деловую практику.' },
+                        { icon: '📊', title: 'Полная прозрачность', desc: 'Отслеживание в реальном времени, понятные цены и регулярные обновления. Вы всегда знаете, где ваш груз и сколько платите.' },
+                        { icon: '🤝', title: 'Комплексная поддержка', desc: 'Один партнёр для всего: закупки, контроль качества, логистика, таможня и доставка. Никаких головных болей с координацией.' }
+                    ]
+                },
+                routes: {
+                    tag: 'Стратегические маршруты',
+                    title: 'Синьцзянские ворота',
+                    subtitle: 'Расположенные в сердце Нового Шёлкового пути, мы соединяем производственную мощь Китая с мировыми рынками через самые быстрые сухопутные маршруты.',
+                    cards: [
+                        { region: 'Центральная Азия', countries: 'Казахстан, Узбекистан, Кыргызстан', time: '7-12 дней', benefit: 'Прямые сухопутные маршруты через Хоргос — крупнейший сухой порт мира', featured: false },
+                        { region: 'Европа', countries: 'Германия, Польша, Франция, Италия', time: '15-20 дней', benefit: 'Железнодорожный экспресс Китай-Европа — на 50% быстрее морского фрахта', featured: true },
+                        { region: 'Ближний Восток', countries: 'ОАЭ, Саудовская Аравия, Иран', time: '17-22 дня', benefit: 'Комбинированные железнодорожно-автомобильные маршруты через стратегические иранские коридоры', featured: false },
+                        { region: 'Африка', countries: 'Кения, Египет, ЮАР', time: '20-28 дней', benefit: 'Мультимодальные решения для развивающихся рынков', featured: false }
+                    ]
+                },
+                services: {
+                    tag: 'Наши услуги',
+                    title: 'Комплексные торговые решения',
+                    subtitle: 'Нужна логистика, торговая поддержка или и то, и другое — мы справимся',
+                    tabs: [
+                        { id: 'logistics', icon: '🚚', label: 'Логистика' },
+                        { id: 'trade', icon: '💼', label: 'Торговля' },
+                        { id: 'integrated', icon: '⚡', label: 'Полный сервис' }
+                    ],
+                    logistics: {
+                        title: 'Трансграничная логистика',
+                        desc: 'Мы перемещаем ваши грузы от точки отправления до назначения со скоростью, надёжностью и полной прозрачностью.',
+                        features: ['Мультимодальные перевозки (ж/д, авто, авиа, море)', 'Таможенное оформление и документация', 'Решения для таможенных складов', 'Отслеживание грузов в реальном времени', 'Холодильная цепь для скоропортящихся товаров', 'Обработка опасных грузов'],
+                        benefit: 'Сосредоточьтесь на бизнесе, пока мы занимаемся перевозкой'
+                    },
+                    trade: {
+                        title: 'Трансграничная торговля',
+                        desc: 'Мы помогаем покупать и продавать через границы с экспертным поиском поставщиков, переговорами и доступом к рынкам.',
+                        features: ['Поиск и проверка поставщиков', 'Ценовые переговоры', 'Контроль качества и инспекция', 'Обработка платежей и поддержка LC', 'Консультации по выходу на рынок', 'Регуляторное соответствие'],
+                        benefit: 'Доступ к новым рынкам без кривой обучения'
+                    },
+                    integrated: {
+                        title: 'Интегрированные решения',
+                        desc: 'Торговля и логистика объединены в единый бесшовный сервис. Единая точка контакта, координированное исполнение.',
+                        features: ['Один партнёр для всего', 'Упрощённая коммуникация', 'Согласованные сроки', 'Консолидированные платежи', 'Полное управление рисками', 'Выделенный менеджер аккаунта'],
+                        benefit: 'Простейший путь от идеи до доставки'
+                    }
+                },
+                industries: {
+                    tag: 'Отрасли',
+                    title: 'Отраслевая экспертиза',
+                    items: [
+                        { icon: '🍎', name: 'Сельское хозяйство', desc: 'Свежие продукты, сухофрукты, орехи с полной холодильной цепью' },
+                        { icon: '👕', name: 'Текстиль', desc: 'Хлопок, одежда и модные товары' },
+                        { icon: '📱', name: 'Электроника', desc: 'Потребительская электроника и комплектующие' },
+                        { icon: '💎', name: 'Предметы роскоши', desc: 'Ценные товары с безопасной обработкой' },
+                        { icon: '🏗️', name: 'Стройматериалы', desc: 'Строительные материалы и оборудование' },
+                        { icon: '⚙️', name: 'Машиностроение', desc: 'Промышленное и сельскохозяйственное оборудование' }
+                    ]
+                },
+                contact: {
+                    tag: 'Начать',
+                    title: 'Построим ваш мост',
+                    subtitle: 'Готовы выйти на новые рынки? Расскажите о ваших потребностях, и мы покажем путь.',
+                    form: {
+                        name: 'Ваше имя',
+                        email: 'Email',
+                        company: 'Компания',
+                        service: 'Интересующая услуга',
+                        serviceOptions: ['Выберите услугу...', 'Только логистика', 'Только торговля', 'Интегрированное решение', 'Консультация'],
+                        message: 'Расскажите о вашем проекте',
+                        submit: 'Отправить запрос'
+                    },
+                    info: {
+                        email: 'info@c-connect.trade',
+                        location: 'Синьцзян, Китай — Глобальный охват',
+                        response: 'Ответ в течение 24 часов',
+                        languages: 'Мы говорим: English, 中文, Italiano, Русский'
+                    }
+                },
+                footer: {
+                    tagline: 'Соединяя Китай с миром',
+                    copyright: '© 2025 C-Connect. Все права защищены.'
+                }
+            }
+        };
+
+        function CConnect() {
+            const [lang, setLang] = useState('en');
+            const [activeTab, setActiveTab] = useState('logistics');
+            const [langOpen, setLangOpen] = useState(false);
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+            const t = translations[lang];
+
+            const scrollTo = (id) => {
+                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+                setMobileMenuOpen(false);
+            };
+
+            return (
+                <div>
+                    {/* Navigation */}
+                    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex items-center justify-between h-16">
+                                <div className="flex items-center gap-3 cursor-pointer" onClick={() => scrollTo('home')}>
+                                    <div className="w-10 h-10 rounded-xl overflow-hidden shadow-md">
+                                        <img src="logo.jpg" alt="C-Connect" className="w-full h-full object-cover" 
+                                            onError={(e) => { e.target.style.display = 'none'; e.target.parentElement.innerHTML = '<div class="w-full h-full bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white font-bold text-lg">C</div>'; }}
+                                        />
+                                    </div>
+                                    <div>
+                                        <div className="font-bold text-lg" style={{ color: '#0066CC' }}>C-Connect</div>
+                                        <div className="text-xs" style={{ color: '#FF6B35' }}>Global Business Solutions</div>
+                                    </div>
+                                </div>
+
+                                <div className="hidden md:flex items-center gap-8">
+                                    {[['home', t.nav.home], ['benefits', t.nav.about], ['services', t.nav.services], ['contact', t.nav.contact]].map(([id, label]) => (
+                                        <button key={id} onClick={() => scrollTo(id)} className="text-sm font-medium hover:opacity-70 transition-opacity" style={{ color: '#1A1A2E' }}>{label}</button>
+                                    ))}
+                                </div>
+
+                                <div className="flex items-center gap-3">
+                                    <div className="relative">
+                                        <button onClick={() => setLangOpen(!langOpen)} className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium border transition-all hover:shadow-md bg-white" style={{ borderColor: '#E2E8F0' }}>
+                                            🌐 {lang.toUpperCase()} <span className="text-xs">▼</span>
+                                        </button>
+                                        {langOpen && (
+                                            <div className="absolute top-full right-0 mt-2 bg-white rounded-xl shadow-xl border overflow-hidden min-w-32" style={{ borderColor: '#E2E8F0' }}>
+                                                {[['en', 'English'], ['zh', '中文'], ['it', 'Italiano'], ['ru', 'Русский']].map(([code, name]) => (
+                                                    <button key={code} onClick={() => { setLang(code); setLangOpen(false); }} className="w-full px-4 py-3 text-left text-sm font-medium hover:bg-gray-50 transition-colors" style={{ background: lang === code ? '#0066CC' : 'white', color: lang === code ? 'white' : '#1A1A2E' }}>{name}</button>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                    <button onClick={() => scrollTo('contact')} className="hidden sm:flex px-5 py-2.5 rounded-xl text-sm font-semibold text-white shadow-lg btn-primary transition-all">{t.nav.cta}</button>
+                                    <button className="md:hidden p-2" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+                                        <div className="w-6 h-5 flex flex-col justify-between">
+                                            <span className={`w-full h-0.5 bg-gray-600 transition-all ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
+                                            <span className={`w-full h-0.5 bg-gray-600 transition-all ${mobileMenuOpen ? 'opacity-0' : ''}`}></span>
+                                            <span className={`w-full h-0.5 bg-gray-600 transition-all ${mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
+                                        </div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        {mobileMenuOpen && (
+                            <div className="md:hidden bg-white border-t px-4 py-4 space-y-2">
+                                {[['home', t.nav.home], ['benefits', t.nav.about], ['services', t.nav.services], ['contact', t.nav.contact]].map(([id, label]) => (
+                                    <button key={id} onClick={() => scrollTo(id)} className="w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-gray-50">{label}</button>
+                                ))}
+                            </div>
+                        )}
+                    </nav>
+
+                    {/* Hero */}
+                    <section id="home" className="min-h-screen flex items-center pt-16 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, #F8FAFC 0%, #E0F2FE 50%, #FEF3E8 100%)' }}>
+                        <div className="absolute top-20 right-0 w-96 h-96 rounded-full opacity-20" style={{ background: '#0066CC', filter: 'blur(80px)' }}></div>
+                        <div className="absolute bottom-20 left-0 w-72 h-72 rounded-full opacity-20" style={{ background: '#FF6B35', filter: 'blur(60px)' }}></div>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+                            <div className="max-w-3xl">
+                                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-8 bg-white shadow-lg" style={{ color: '#0066CC' }}>
+                                    <span className="w-2 h-2 rounded-full pulse-dot" style={{ background: '#00B894' }}></span>
+                                    {t.hero.badge}
+                                </div>
+                                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                                    <span style={{ color: '#1A1A2E' }}>{t.hero.title}</span><br />
+                                    <span className="gradient-text">{t.hero.highlight}</span>
+                                </h1>
+                                <p className="text-lg sm:text-xl mb-10 leading-relaxed" style={{ color: '#64748B' }}>{t.hero.subtitle}</p>
+                                <div className="flex flex-wrap gap-4 mb-16">
+                                    <button onClick={() => scrollTo('contact')} className="px-8 py-4 rounded-xl font-semibold text-white shadow-lg btn-primary transition-all flex items-center gap-2">{t.hero.cta1} <span>→</span></button>
+                                    <button onClick={() => scrollTo('benefits')} className="px-8 py-4 rounded-xl font-semibold border-2 hover:shadow-lg transition-all bg-white" style={{ borderColor: '#0066CC', color: '#0066CC' }}>{t.hero.cta2}</button>
+                                </div>
+                                <div className="grid grid-cols-3 gap-8">
+                                    {t.hero.stats.map((stat, i) => (
+                                        <div key={i} className="text-center sm:text-left">
+                                            <div className="text-3xl sm:text-4xl font-bold mb-1" style={{ color: '#0066CC' }}>{stat.value}</div>
+                                            <div className="text-sm" style={{ color: '#64748B' }}>{stat.label}</div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Benefits */}
+                    <section id="benefits" className="py-24 bg-white">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="text-center mb-16">
+                                <div className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold mb-4" style={{ background: '#FF6B3515', color: '#FF6B35' }}>{t.benefits.tag}</div>
+                                <h2 className="text-3xl sm:text-4xl font-bold mb-4" style={{ color: '#1A1A2E' }}>{t.benefits.title}</h2>
+                                <p className="text-lg max-w-2xl mx-auto" style={{ color: '#64748B' }}>{t.benefits.subtitle}</p>
+                            </div>
+                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                {t.benefits.items.map((item, i) => (
+                                    <div key={i} className="p-6 rounded-2xl border bg-white card-hover transition-all" style={{ borderColor: '#E2E8F0' }}>
+                                        <div className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl mb-5" style={{ background: '#0066CC10' }}>{item.icon}</div>
+                                        <h3 className="text-xl font-bold mb-3" style={{ color: '#1A1A2E' }}>{item.title}</h3>
+                                        <p className="leading-relaxed" style={{ color: '#64748B' }}>{item.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Routes */}
+                    <section className="py-24" style={{ background: '#F8FAFC' }}>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="text-center mb-16">
+                                <div className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold mb-4" style={{ background: '#0066CC15', color: '#0066CC' }}>{t.routes.tag}</div>
+                                <h2 className="text-3xl sm:text-4xl font-bold mb-4" style={{ color: '#1A1A2E' }}>{t.routes.title}</h2>
+                                <p className="text-lg max-w-2xl mx-auto" style={{ color: '#64748B' }}>{t.routes.subtitle}</p>
+                            </div>
+                            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                {t.routes.cards.map((route, i) => (
+                                    <div key={i} className={`p-6 rounded-2xl transition-all card-hover ${route.featured ? 'shadow-xl' : 'shadow-md'}`} style={{ background: route.featured ? 'linear-gradient(135deg, #0066CC, #004C99)' : 'white', color: route.featured ? 'white' : '#1A1A2E' }}>
+                                        {route.featured && <div className="inline-block px-3 py-1 rounded-full text-xs font-semibold mb-4" style={{ background: '#FF6B35' }}>⭐ Popular</div>}
+                                        <div className="text-sm font-semibold uppercase tracking-wider mb-2" style={{ color: route.featured ? '#FF8F66' : '#FF6B35' }}>{route.region}</div>
+                                        <h3 className="text-lg font-bold mb-2">{route.countries}</h3>
+                                        <div className="text-2xl font-bold mb-3">{route.time}</div>
+                                        <p className="text-sm opacity-80">{route.benefit}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Services */}
+                    <section id="services" className="py-24 bg-white">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="text-center mb-16">
+                                <div className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold mb-4" style={{ background: '#FF6B3515', color: '#FF6B35' }}>{t.services.tag}</div>
+                                <h2 className="text-3xl sm:text-4xl font-bold mb-4" style={{ color: '#1A1A2E' }}>{t.services.title}</h2>
+                                <p className="text-lg max-w-2xl mx-auto" style={{ color: '#64748B' }}>{t.services.subtitle}</p>
+                            </div>
+                            <div className="flex justify-center gap-4 mb-12 flex-wrap">
+                                {t.services.tabs.map((tab) => (
+                                    <button key={tab.id} onClick={() => setActiveTab(tab.id)} className="flex items-center gap-2 px-6 py-3 rounded-xl font-medium transition-all" style={{ background: activeTab === tab.id ? '#0066CC' : 'white', color: activeTab === tab.id ? 'white' : '#1A1A2E', boxShadow: activeTab === tab.id ? '0 10px 30px rgba(0,102,204,0.3)' : '0 4px 15px rgba(0,0,0,0.05)' }}>
+                                        <span className="text-xl">{tab.icon}</span>{tab.label}
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="max-w-4xl mx-auto">
+                                {['logistics', 'trade', 'integrated'].map((tabId) => {
+                                    const content = t.services[tabId];
+                                    if (activeTab !== tabId) return null;
+                                    return (
+                                        <div key={tabId} className="grid md:grid-cols-2 gap-8 items-center">
+                                            <div>
+                                                <h3 className="text-2xl font-bold mb-4" style={{ color: '#1A1A2E' }}>{content.title}</h3>
+                                                <p className="mb-6" style={{ color: '#64748B' }}>{content.desc}</p>
+                                                <ul className="space-y-3">
+                                                    {content.features.map((feature, i) => (
+                                                        <li key={i} className="flex items-start gap-3">
+                                                            <span className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-white text-xs mt-0.5" style={{ background: '#00B894' }}>✓</span>
+                                                            <span style={{ color: '#1A1A2E' }}>{feature}</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                            <div className="p-8 rounded-2xl" style={{ background: 'linear-gradient(135deg, #0066CC08, #FF6B3508)' }}>
+                                                <div className="text-6xl mb-6 text-center">{tabId === 'logistics' ? '🚚' : tabId === 'trade' ? '💼' : '⚡'}</div>
+                                                <div className="text-center">
+                                                    <div className="text-lg font-semibold mb-2" style={{ color: '#0066CC' }}>Key Benefit</div>
+                                                    <p className="text-lg" style={{ color: '#1A1A2E' }}>{content.benefit}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Industries */}
+                    <section className="py-24" style={{ background: '#F8FAFC' }}>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="text-center mb-16">
+                                <div className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold mb-4" style={{ background: '#0066CC15', color: '#0066CC' }}>{t.industries.tag}</div>
+                                <h2 className="text-3xl sm:text-4xl font-bold" style={{ color: '#1A1A2E' }}>{t.industries.title}</h2>
+                            </div>
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                                {t.industries.items.map((item, i) => (
+                                    <div key={i} className="p-5 rounded-2xl bg-white shadow-md card-hover transition-all text-center">
+                                        <div className="text-4xl mb-3">{item.icon}</div>
+                                        <div className="font-semibold mb-1" style={{ color: '#1A1A2E' }}>{item.name}</div>
+                                        <div className="text-xs" style={{ color: '#64748B' }}>{item.desc}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Contact */}
+                    <section id="contact" className="py-24 bg-white">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="grid lg:grid-cols-2 gap-16 items-center">
+                                <div>
+                                    <div className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold mb-4" style={{ background: '#FF6B3515', color: '#FF6B35' }}>{t.contact.tag}</div>
+                                    <h2 className="text-3xl sm:text-4xl font-bold mb-4" style={{ color: '#1A1A2E' }}>{t.contact.title}</h2>
+                                    <p className="text-lg mb-8" style={{ color: '#64748B' }}>{t.contact.subtitle}</p>
+                                    <div className="space-y-6">
+                                        <div className="flex items-center gap-4">
+                                            <div className="w-12 h-12 rounded-xl flex items-center justify-center text-xl" style={{ background: '#0066CC10' }}>✉️</div>
+                                            <div>
+                                                <div className="text-sm" style={{ color: '#64748B' }}>Email</div>
+                                                <div className="font-semibold" style={{ color: '#1A1A2E' }}>{t.contact.info.email}</div>
+                                            </div>
+                                        </div>
+                                        <div className="flex items-center gap-4">
+                                            <div className="w-12 h-12 rounded-xl flex items-center justify-center text-xl" style={{ background: '#0066CC10' }}>📍</div>
+                                            <div>
+                                                <div className="text-sm" style={{ color: '#64748B' }}>Location</div>
+                                                <div className="font-semibold" style={{ color: '#1A1A2E' }}>{t.contact.info.location}</div>
+                                            </div>
+                                        </div>
+                                        <div className="flex items-center gap-4">
+                                            <div className="w-12 h-12 rounded-xl flex items-center justify-center text-xl" style={{ background: '#0066CC10' }}>⏱️</div>
+                                            <div>
+                                                <div className="text-sm" style={{ color: '#64748B' }}>Response</div>
+                                                <div className="font-semibold" style={{ color: '#1A1A2E' }}>{t.contact.info.response}</div>
+                                            </div>
+                                        </div>
+                                        <div className="pt-4">
+                                            <div className="text-sm" style={{ color: '#64748B' }}>{t.contact.info.languages}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="p-8 rounded-3xl shadow-2xl bg-white" style={{ border: '1px solid #0066CC20' }}>
+                                    <form className="space-y-5">
+                                        <div>
+                                            <label className="block text-sm font-medium mb-2" style={{ color: '#1A1A2E' }}>{t.contact.form.name}</label>
+                                            <input type="text" className="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" style={{ borderColor: '#E2E8F0' }} />
+                                        </div>
+                                        <div>
+                                            <label className="block text-sm font-medium mb-2" style={{ color: '#1A1A2E' }}>{t.contact.form.email}</label>
+                                            <input type="email" className="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" style={{ borderColor: '#E2E8F0' }} />
+                                        </div>
+                                        <div>
+                                            <label className="block text-sm font-medium mb-2" style={{ color: '#1A1A2E' }}>{t.contact.form.company}</label>
+                                            <input type="text" className="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" style={{ borderColor: '#E2E8F0' }} />
+                                        </div>
+                                        <div>
+                                            <label className="block text-sm font-medium mb-2" style={{ color: '#1A1A2E' }}>{t.contact.form.service}</label>
+                                            <select className="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all" style={{ borderColor: '#E2E8F0' }}>
+                                                {t.contact.form.serviceOptions.map((opt, i) => <option key={i}>{opt}</option>)}
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label className="block text-sm font-medium mb-2" style={{ color: '#1A1A2E' }}>{t.contact.form.message}</label>
+                                            <textarea rows={4} className="w-full px-4 py-3 rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all resize-none" style={{ borderColor: '#E2E8F0' }}></textarea>
+                                        </div>
+                                        <button type="submit" className="w-full py-4 rounded-xl font-semibold text-white shadow-lg btn-primary transition-all flex items-center justify-center gap-2">
+                                            {t.contact.form.submit} <span>→</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="py-12" style={{ background: '#1A1A2E' }}>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                                <div className="flex items-center gap-3">
+                                    <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-bold" style={{ background: '#0066CC' }}>C</div>
+                                    <div>
+                                        <div className="font-bold text-white">C-Connect</div>
+                                        <div className="text-sm text-white/60">{t.footer.tagline}</div>
+                                    </div>
+                                </div>
+                                <div className="text-sm text-white/60">{t.footer.copyright}</div>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('app')).render(<CConnect />);
+    </script>
+</body>
+</html>
